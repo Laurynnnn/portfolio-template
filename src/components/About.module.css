@@ -1,0 +1,11 @@
+.intro {
+  align-self: stretch;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}

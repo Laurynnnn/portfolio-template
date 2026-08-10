@@ -1,0 +1,119 @@
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: linear-gradient(180deg, rgba(26, 26, 26, 0.35) 0%, transparent 100%);
+  border-bottom: 1px solid rgba(245, 241, 235, 0.1);
+  color: var(--ivory);
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4rem;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+}
+
+.nav a {
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: rgba(245, 241, 235, 0.82);
+  transition: color 0.2s var(--ease);
+}
+
+.nav a:hover {
+  color: var(--white);
+}
+
+.templateLink {
+  color: var(--rust) !important;
+  font-weight: 500 !important;
+}
+
+.toggle {
+  display: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.toggle span {
+  display: block;
+  height: 1.5px;
+  width: 100%;
+  background: var(--ivory);
+  transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+
+.toggle[aria-expanded='true'] span:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.toggle[aria-expanded='true'] span:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+  .toggle {
+    display: flex;
+    position: absolute;
+    right: clamp(1rem, 4vw, 2rem);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 35;
+  }
+
+  .toggle[aria-expanded='true'] span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+
+  .toggle[aria-expanded='true'] span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    top: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 5rem 1.25rem 1.25rem;
+    background: var(--ink);
+    border-bottom: 1px solid var(--border);
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+  }
+
+  .navOpen {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav a {
+    width: 100%;
+    padding: 0.85rem 0;
+    font-size: 1rem;
+    border-bottom: 1px solid rgba(245, 241, 235, 0.1);
+    color: rgba(245, 241, 235, 0.85);
+  }
+}
