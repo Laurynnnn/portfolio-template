@@ -21,7 +21,7 @@ export interface Article {
   url: string
 }
 
-export type SocialId = 'linkedin' | 'instagram' | 'substack' | 'medium'
+export type SocialId = 'linkedin' | 'instagram' | 'substack' | 'medium' | 'github'
 
 export interface SocialLink {
   id: SocialId
@@ -60,6 +60,7 @@ export const site = {
 
   socials: [
     { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/laurynkantono/' },
+    { id: 'github', label: 'GitHub', href: 'https://github.com/Laurynnnn' },
     { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/laurynlela26/' },
     { id: 'substack', label: 'Substack', href: 'https://substack.com/@laurynlela26' },
     { id: 'medium', label: 'Medium', href: 'https://medium.com/@laurielae' },
