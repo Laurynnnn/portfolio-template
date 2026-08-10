@@ -1,4 +1,5 @@
 import { site } from '../data/site'
+import { SocialIcon } from './SocialIcon'
 import styles from './BottomRow.module.css'
 
 /** Template · Contact · Connect — one compact three-column row at the bottom. */
@@ -33,7 +34,7 @@ export function BottomRow() {
           <p className={styles.body}>Follow along or reach out on any of these platforms.</p>
           <ul className={styles.socials}>
             {site.socials.map((social) => (
-              <li key={social.label}>
+              <li key={social.id}>
                 <a
                   href={social.href}
                   target="_blank"
@@ -41,7 +42,7 @@ export function BottomRow() {
                   aria-label={social.label}
                   title={social.label}
                 >
-                  {social.label.slice(0, 2).toUpperCase()}
+                  <SocialIcon id={social.id} />
                 </a>
               </li>
             ))}

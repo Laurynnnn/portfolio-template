@@ -21,6 +21,14 @@ export interface Article {
   url: string
 }
 
+export type SocialId = 'linkedin' | 'instagram' | 'substack' | 'medium'
+
+export interface SocialLink {
+  id: SocialId
+  label: string
+  href: string
+}
+
 export interface SkillGroup {
   title: string
   items: string[]
@@ -51,11 +59,11 @@ export const site = {
   },
 
   socials: [
-    { label: 'GitHub', href: 'https://github.com' },
-    { label: 'LinkedIn', href: 'https://linkedin.com' },
-    { label: 'Medium', href: 'https://medium.com' },
-    { label: 'Substack', href: 'https://substack.com' },
-  ],
+    { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/laurynkantono/' },
+    { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/laurynlela26/' },
+    { id: 'substack', label: 'Substack', href: 'https://substack.com/@laurynlela26' },
+    { id: 'medium', label: 'Medium', href: 'https://medium.com/@laurielae' },
+  ] as SocialLink[],
 
   about: {
     heading: 'Driven by insight and impact',
