@@ -3,7 +3,7 @@ import styles from './Interests.module.css'
 
 export function Interests() {
   return (
-    <section id="interests" className={`${styles.section} band band--ash`} aria-labelledby="interests-title">
+    <section id="interests" className={`${styles.section} band band--ivory`} aria-labelledby="interests-title">
       <div className={styles.inner}>
         <header className={`${styles.header} reveal`}>
           <span className="section__label">Direction</span>

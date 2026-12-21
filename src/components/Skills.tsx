@@ -3,7 +3,7 @@ import styles from './Skills.module.css'
 
 export function Skills() {
   return (
-    <section id="skills" className={`${styles.section} band band--ivory`} aria-labelledby="skills-title">
+    <section id="skills" className={`${styles.section} band band--ash`} aria-labelledby="skills-title">
       <div className={styles.inner}>
         <header className={`${styles.header} reveal`}>
           <span className="section__label">Skills</span>

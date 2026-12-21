@@ -5,7 +5,7 @@ import styles from './Projects.module.css'
 export function Projects() {
   return (
     <>
-      <section id="projects" className={`${styles.section} band band--ash`} aria-labelledby="projects-title">
+      <section id="projects" className={`${styles.section} band band--ivory`} aria-labelledby="projects-title">
         <div className={styles.inner}>
           <header className={`${styles.header} reveal`}>
             <span className="section__label">Projects</span>
@@ -24,7 +24,7 @@ export function Projects() {
 
       <section
         id="personal-projects"
-        className={`${styles.section} band band--ivory`}
+        className={`${styles.section} band band--mocha`}
         aria-labelledby="personal-projects-title"
       >
         <div className={styles.inner}>

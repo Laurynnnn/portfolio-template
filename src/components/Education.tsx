@@ -5,7 +5,7 @@ export function Education() {
   const { university, professionalDevelopment, independentLearning } = education
 
   return (
-    <section id="education" className={`${styles.section} band band--mocha`} aria-labelledby="education-title">
+    <section id="education" className={`${styles.section} band band--dark`} aria-labelledby="education-title">
       <div className={styles.inner}>
         <header className={`${styles.header} reveal`}>
           <span className="section__label">Education</span>
