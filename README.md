@@ -1,6 +1,6 @@
-# Portfolio Template
+# Kantono Lauryn Laeticia — Portfolio
 
-A calm, config-driven React portfolio for software, data, and writing. Built to deploy on Vercel — and easy to resell as a template.
+Personal portfolio for Kantono Lauryn Laeticia, Software Engineer working across health data, analytics and product development.
 
 ## Quick start
 
@@ -9,23 +9,24 @@ npm install
 npm run dev
 ```
 
-## Customize
+## Update content
 
-Edit **`src/data/site.ts`**:
+Most copy lives in `src/data/`:
 
-- Name, role, tagline, email, socials
-- About copy
-- Projects (with `software` | `data` | `writing` categories)
-- Articles (Medium / Substack / WordPress links)
-- Skills
-- Template CTA (your Gumroad / Lemon Squeezy link)
+- `profile.ts` — name, introduction, contact links, about copy
+- `experience.ts` — roles and responsibilities
+- `projects.ts` — selected work
+- `skills.ts` — skill groups
+- `education.ts` — university and professional development
+- `leadership.ts` — Rotaract and community work
 
-### Add your photo
+### Photo
 
-1. Put an image in `public/` (e.g. `public/portrait.jpg`)
-2. Set `photo: '/portrait.jpg'` in `src/data/site.ts`
+The portrait is `public/portrait.jpg`. Update `photo` in `src/data/profile.ts` if the filename changes.
 
-Leave `photo` empty to keep the styled placeholder.
+### CV
+
+When a CV file is available, place it in `public/` and set `cv` in `src/data/profile.ts`, for example `'/Lauryn-Kantono-CV.pdf'`.
 
 ## Deploy to Vercel
 
@@ -37,4 +38,3 @@ Leave `photo` empty to keep the styled placeholder.
 
 - Vite + React + TypeScript
 - CSS Modules + design tokens
-- No UI kit — easy for buyers to restyle

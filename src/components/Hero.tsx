@@ -1,42 +1,66 @@
-import { site } from '../data/site'
+import { primarySocials, profile } from '../data'
+import { SocialIcon } from './SocialIcon'
 import styles from './Hero.module.css'
-import type { CSSProperties } from 'react'
 
 export function Hero() {
-  const hasPhoto = Boolean(site.photo)
-  const style = hasPhoto
-    ? ({ '--hero-image': `url(${site.photo})` } as CSSProperties)
-    : undefined
-
   return (
-    <section
-      id="top"
-      className={`${styles.hero} ${hasPhoto ? styles.hasPhoto : styles.noPhoto}`}
-      style={style}
-      aria-label="Introduction"
-    >
-      <div className={styles.overlay} aria-hidden="true" />
+    <section id="top" className={styles.hero} aria-labelledby="hero-name">
+      <div className={`container ${styles.shell}`}>
+        <div className={`${styles.copy} band band--dark`}>
+          <p className={styles.role}>{profile.title}</p>
+          <h1 id="hero-name" className={styles.name}>
+            {profile.name}
+          </h1>
+          <p className={styles.headline}>{profile.headline}</p>
+          <p className={styles.intro}>{profile.intro}</p>
 
-      <div className={styles.content}>
-        <p className={styles.role}>{site.role}</p>
-        <h1 className={styles.name}>{site.name}</h1>
-        <p className={styles.tagline}>{site.tagline}</p>
+          <ul className={styles.labels}>
+            {profile.hero.labels.map((label) => (
+              <li key={label}>{label}</li>
+            ))}
+          </ul>
 
-        <div className={styles.actions}>
-          <a href={site.hero.ctaPrimary.href} className={styles.btnPrimary}>
-            {site.hero.ctaPrimary.label}
-          </a>
-          <a href={site.hero.ctaSecondary.href} className={styles.btnSecondary}>
-            {site.hero.ctaSecondary.label}
-          </a>
+          <div className={styles.actions}>
+            <a href={profile.hero.ctaPrimary.href} className={styles.btnPrimary}>
+              {profile.hero.ctaPrimary.label}
+            </a>
+            <a href={profile.hero.ctaSecondary.href} className={styles.btnSecondary}>
+              {profile.hero.ctaSecondary.label}
+            </a>
+            {profile.cv ? (
+              <a href={profile.cv} className={styles.btnSecondary} download>
+                Download CV
+              </a>
+            ) : null}
+          </div>
+
+          <ul className={styles.socials}>
+            {primarySocials.map((social) => (
+              <li key={social.id}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                >
+                  <SocialIcon id={social.id} />
+                  <span>{social.label}</span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`}>
+                <SocialIcon id="email" />
+                <span>Email</span>
+              </a>
+            </li>
+          </ul>
         </div>
-      </div>
 
-      {!hasPhoto && (
-        <p className={styles.photoHint}>
-          Add your portrait: set <code>photo</code> in <code>src/data/site.ts</code>
-        </p>
-      )}
+        <figure className={styles.portrait}>
+          <img src={profile.photo} alt={profile.photoAlt} width={1286} height={1321} />
+        </figure>
+      </div>
     </section>
   )
 }

@@ -1,40 +1,46 @@
 import { useEffect, useState } from 'react'
-import { site } from './data/site'
-import { TopBanner } from './components/TopBanner'
+import { profile } from './data'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { About } from './components/About'
-import { DataSection } from './components/DataSection'
-import { SoftwareSection } from './components/SoftwareSection'
-import { WritingSection } from './components/WritingSection'
+import { Experience } from './components/Experience'
+import { Projects } from './components/Projects'
 import { Skills } from './components/Skills'
-import { BottomRow } from './components/BottomRow'
+import { Education } from './components/Education'
+import { Interests } from './components/Interests'
+import { Leadership } from './components/Leadership'
+import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { useReveal } from './hooks/useReveal'
-import shellStyles from './components/HeaderShell.module.css'
+import { useTheme } from './hooks/useTheme'
 
 export default function App() {
   useReveal()
+  const { theme, toggleTheme } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    document.title = `${site.name} — Portfolio`
+    document.title = profile.seo.title
   }, [])
 
   return (
     <>
-      <TopBanner />
-      <div className={shellStyles.headerShell}>
-        <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
-        <Hero />
-      </div>
-      <main>
+      <Header
+        menuOpen={menuOpen}
+        setMenuOpen={setMenuOpen}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+      <Hero />
+      <main id="main">
         <About />
-        <DataSection />
-        <SoftwareSection />
-        <WritingSection />
+        <Experience />
+        <Projects />
         <Skills />
-        <BottomRow />
+        <Education />
+        <Interests />
+        <Leadership />
+        <Contact />
       </main>
       <Footer />
     </>

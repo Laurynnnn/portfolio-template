@@ -1,4 +1,4 @@
-import { site } from '../data/site'
+import { profile } from '../data'
 import styles from './Footer.module.css'
 
 export function Footer() {
@@ -7,8 +7,9 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <p className={styles.name}>
-        © {year} {site.name}
+        © {year} {profile.name}
       </p>
+      <p className={styles.role}>{profile.title}</p>
     </footer>
   )
 }

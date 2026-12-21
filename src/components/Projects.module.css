@@ -1,0 +1,77 @@
+.section {
+  padding: clamp(2.25rem, 5vw, 3.25rem) 0;
+}
+
+.inner {
+  width: min(100% - 2.5rem, 1120px);
+  margin-inline: auto;
+}
+
+.header {
+  max-width: 40rem;
+  margin-bottom: 1.35rem;
+}
+
+.pages {
+  outline: none;
+}
+
+.pages:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.count {
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 1.45rem;
+  line-height: 1;
+  background: var(--surface);
+}
+
+.navButton:hover,
+.navButton:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.empty {
+  padding: 1.25rem 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+
