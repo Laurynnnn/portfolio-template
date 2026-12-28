@@ -51,14 +51,12 @@ export const projects: Project[] = [
     title: 'Digital Health EMR Development',
     category: 'Software Engineering / Digital Health',
     description:
-      'Contributions to the development and improvement of features within an Electronic Medical Records platform used across multiple healthcare facilities.',
+      'Developed emergency and immunisation modules that sit within the EMR system.',
     contributions: [
-      'Developing and maintaining software features.',
-      'Supporting data processing and reporting functionality.',
-      'Participating in requirements discussions.',
-      'Supporting testing and application maintenance.',
-      'Contributing to product improvements.',
-      'Collaborating with team members during development.',
+      'Building emergency queue, triage and assessment screens.',
+      'Building immunisation recording and schedule views.',
+      'Working with structured clinical data in the EMR.',
+      'Developing and maintaining related software features.',
     ],
     technologies: ['Laravel', 'PHP', 'MySQL', 'JavaScript'],
     demonstrates: [
@@ -69,9 +67,9 @@ export const projects: Project[] = [
     visual: 'emr',
     kind: 'professional',
     availability:
-      'Professional contribution. Further implementation details are not publicly available.',
+      'Further implementation details are not publicly available.',
     context:
-      'These contributions sit within a wider Electronic Medical Records platform developed by a team. They do not represent sole ownership of the product.',
+      'These modules sit within the EMR system.',
   },
   {
     id: 'mental-health-reporting',

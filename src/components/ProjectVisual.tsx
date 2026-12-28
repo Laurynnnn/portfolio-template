@@ -1,3 +1,4 @@
+import { useRef, useState, type KeyboardEvent, type TouchEvent } from 'react'
 import type { ProjectVisualId } from '../data'
 import styles from './ProjectVisual.module.css'
 
@@ -6,18 +7,107 @@ interface ProjectVisualProps {
   title: string
 }
 
+interface EmrSlide {
+  src: string
+  caption: string
+}
+
+const EMR_SLIDES: EmrSlide[] = [
+  { src: '/emr-emergency-queue.png', caption: 'Emergency queue' },
+  { src: '/emr-emergency-triage.png', caption: 'Emergency triage' },
+  { src: '/emr-emergency-observation.png', caption: 'Emergency observation' },
+  { src: '/emr-emergency-burns.png', caption: 'Burns assessment' },
+  { src: '/emr-immunisation-care.png', caption: 'Immunisation care' },
+  { src: '/emr-immunisation-schedule.png', caption: 'Immunisation schedule' },
+  { src: '/emr-immunisation-intake.png', caption: 'Infant intake' },
+]
+
 /** Conceptual diagram for a project. These are illustrations, not product screenshots. */
 export function ProjectVisual({ id, title }: ProjectVisualProps) {
+  if (id === 'emr') {
+    return <EmrCarousel title={title} />
+  }
+
   return (
     <figure className={styles.figure}>
       <div className={styles.canvas} aria-hidden="true">
         {id === 'analytics' && <AnalyticsVisual />}
-        {id === 'emr' && <EmrVisual />}
         {id === 'mental-health' && <MentalHealthVisual />}
         {id === 'mindbridge' && <MindBridgeVisual />}
         {id === 'nft' && <NftVisual />}
       </div>
       <figcaption className={styles.caption}>Conceptual illustration for {title}</figcaption>
+    </figure>
+  )
+}
+
+/** Cycles fictional emergency and immunisation illustrations for the EMR project. */
+function EmrCarousel({ title }: { title: string }) {
+  const [index, setIndex] = useState(0)
+  const touchStartX = useRef<number | null>(null)
+  const slide = EMR_SLIDES[index]
+  const total = EMR_SLIDES.length
+
+  /** Moves the visual carousel to a slide index, wrapping at both ends. */
+  const goTo = (next: number) => {
+    setIndex((next + total) % total)
+  }
+
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault()
+      goTo(index - 1)
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault()
+      goTo(index + 1)
+    }
+  }
+
+  const onTouchStart = (event: TouchEvent<HTMLElement>) => {
+    touchStartX.current = event.changedTouches[0]?.clientX ?? null
+  }
+
+  const onTouchEnd = (event: TouchEvent<HTMLElement>) => {
+    if (touchStartX.current == null) return
+    const delta = (event.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current
+    touchStartX.current = null
+    if (Math.abs(delta) < 40) return
+    goTo(delta < 0 ? index + 1 : index - 1)
+  }
+
+  return (
+    <figure
+      className={styles.figure}
+      tabIndex={0}
+      aria-roledescription="carousel"
+      aria-label={`${title} illustrations`}
+      onKeyDown={onKeyDown}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+    >
+      <div className={`${styles.canvas} ${styles.carouselCanvas}`}>
+        <img className={styles.image} src={slide.src} alt="" />
+        <button
+          type="button"
+          className={`${styles.nav} ${styles.prev}`}
+          onClick={() => goTo(index - 1)}
+          aria-label="Previous illustration"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          className={`${styles.nav} ${styles.next}`}
+          onClick={() => goTo(index + 1)}
+          aria-label="Next illustration"
+        >
+          ›
+        </button>
+      </div>
+      <figcaption className={styles.caption}>
+        {slide.caption} · {index + 1} of {total}
+      </figcaption>
     </figure>
   )
 }
@@ -29,24 +119,6 @@ function AnalyticsVisual() {
       src="/healthcare-analytics-mockup.png"
       alt=""
     />
-  )
-}
-
-function EmrVisual() {
-  return (
-    <svg viewBox="0 0 320 180" className={styles.svg}>
-      <rect x="24" y="28" width="120" height="124" rx="4" fill="var(--surface)" stroke="#c9b8a8" />
-      <rect x="40" y="46" width="88" height="10" rx="2" fill="#a65d45" />
-      <rect x="40" y="68" width="72" height="8" rx="2" fill="var(--band-ash)" />
-      <rect x="40" y="86" width="80" height="8" rx="2" fill="var(--band-ash)" />
-      <rect x="40" y="104" width="64" height="8" rx="2" fill="var(--band-ash)" />
-      <rect x="160" y="28" width="136" height="56" rx="4" fill="var(--surface)" stroke="#c9b8a8" />
-      <rect x="176" y="46" width="70" height="8" rx="2" fill="#a65d45" />
-      <rect x="176" y="62" width="96" height="8" rx="2" fill="var(--band-ash)" />
-      <rect x="160" y="96" width="136" height="56" rx="4" fill="var(--surface)" stroke="#c9b8a8" />
-      <rect x="176" y="114" width="78" height="8" rx="2" fill="#a65d45" />
-      <rect x="176" y="130" width="90" height="8" rx="2" fill="var(--band-ash)" />
-    </svg>
   )
 }
 
