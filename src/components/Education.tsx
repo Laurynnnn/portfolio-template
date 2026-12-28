@@ -2,7 +2,7 @@ import { education } from '../data'
 import styles from './Education.module.css'
 
 export function Education() {
-  const { university, professionalDevelopment, independentLearning } = education
+  const { university, professionalDevelopment } = education
 
   return (
     <section id="education" className={`${styles.section} band band--dark`} aria-labelledby="education-title">
@@ -48,7 +48,6 @@ export function Education() {
               </ul>
             </article>
           ))}
-          <p className={styles.independent}>{independentLearning}</p>
         </div>
       </div>
     </section>

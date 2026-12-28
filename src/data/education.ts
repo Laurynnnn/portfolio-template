@@ -18,6 +18,4 @@ export const education = {
       areas: ['Introduction to Data Science', 'R Programming', 'Data Analysis'],
     },
   ],
-  independentLearning:
-    'I am also continuing independent learning in data science, analytics and applied AI, building on my software engineering background.',
 } as const

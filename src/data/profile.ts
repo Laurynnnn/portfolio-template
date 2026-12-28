@@ -69,7 +69,7 @@ export const profile = {
   interests: {
     heading: "What I'm Exploring",
     intro:
-      'I am still learning, and I want that to be visible. These are areas I am continuing to explore, building on my software engineering foundation rather than claiming mastery of them.',
+      'These are areas I am continuing to explore, building on my software engineering foundation.',
     note: 'I am particularly interested in the relationship between data and communication: not simply analysing information, but making insights understandable and useful to the people making decisions.',
     items: [
       {
