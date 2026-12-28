@@ -78,7 +78,7 @@ export function Experience() {
   }
 
   return (
-    <section id="experience" className={`${styles.section} band band--dark`} aria-labelledby="experience-title">
+    <section id="experience" className={`${styles.section} band band--mocha`} aria-labelledby="experience-title">
       <div className={styles.inner}>
         <header className={`${styles.header} reveal`}>
           <span className="section__label">Experience</span>

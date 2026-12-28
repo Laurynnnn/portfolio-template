@@ -2,7 +2,7 @@
 
 export const primaryNav = [
   { href: '#top', label: 'Home' },
-  { href: '#about', label: 'About' },
+  { href: '#top', label: 'About' },
   { href: '#experience', label: 'Experience' },
   { href: '#projects', label: 'Projects' },
   { href: '#contact', label: 'Contact' },

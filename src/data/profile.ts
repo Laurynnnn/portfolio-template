@@ -14,8 +14,10 @@ export const profile = {
   headline: 'Building digital products. Making sense of data. Creating meaningful impact.',
   positioning:
     'Software Engineer working at the intersection of health data science, analytics and product development.',
-  intro:
-    'I am a Software Engineer working across software development, health data analytics and digital product development. My experience has given me the opportunity to work on digital health products, reporting systems and analytics functionality. I enjoy working with data, uncovering insights and translating them into information that supports better decisions.',
+  intro: [
+    'I am a Software Engineer whose work brings together software development, healthcare data analytics and product development. I contribute to building and improving digital health products, developing application features, and creating reporting and visualisation tools that make healthcare data more useful. My work also involves understanding product requirements, testing features and contributing to improvements that respond to user and operational needs.',
+    'I am particularly interested in what happens beyond collecting data: analysing it, uncovering patterns and communicating insights that can support better decisions. This is what continues to draw me towards data science, analytics and the practical application of AI in product development.',
+  ],
   email: 'laurynkantono@gmail.com',
   photo: '/portrait.jpg',
   photoAlt: 'Portrait of Kantono Lauryn Laeticia',
@@ -33,7 +35,7 @@ export const profile = {
   hero: {
     labels: ['Software Engineering', 'Health Data', 'Analytics', 'Product Development'],
     ctaPrimary: { label: 'Explore My Work', href: '#projects' },
-    ctaSecondary: { label: 'More About Me', href: '#about' },
+    ctaSecondary: { label: 'See Experience', href: '#experience' },
   },
 
   about: {
@@ -47,6 +49,8 @@ export const profile = {
     ],
     background:
       'I studied Software Engineering at Makerere University. My professional journey has involved working on software development projects and digital health products. At Streamline Health Tech, I gained experience across different functions, progressing through software development and business intelligence responsibilities. This work exposed me to different stages of digital product development, including requirements discussions, software development, data processing, reporting, testing, maintenance and product improvements.',
+    continuing:
+      'I am continuing to develop my interests in data science, analytics and applied AI while building on my foundation in software engineering.',
   },
 
   outsideWork: {

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { profile } from './data'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
-import { About } from './components/About'
 import { Experience } from './components/Experience'
 import { Projects } from './components/Projects'
 import { Skills } from './components/Skills'
@@ -33,7 +32,6 @@ export default function App() {
       />
       <Hero />
       <main id="main">
-        <About />
         <Experience />
         <Projects />
         <Skills />

@@ -12,11 +12,21 @@ export function Hero() {
             {profile.name}
           </h1>
           <p className={styles.headline}>{profile.headline}</p>
-          <p className={styles.intro}>{profile.intro}</p>
+          {profile.intro.map((paragraph) => (
+            <p key={paragraph} className={styles.intro}>
+              {paragraph}
+            </p>
+          ))}
 
           <ul className={styles.labels}>
             {profile.hero.labels.map((label) => (
               <li key={label}>{label}</li>
+            ))}
+          </ul>
+
+          <ul className={styles.outside}>
+            {profile.outsideWork.items.map((item) => (
+              <li key={item}>{item}</li>
             ))}
           </ul>
 
