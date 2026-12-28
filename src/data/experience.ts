@@ -21,7 +21,7 @@ export interface ExperienceOrg {
 export const experience: ExperienceOrg[] = [
   {
     id: 'streamline',
-    organisation: 'Streamline Health Tech / Streamline Health Ltd.',
+    organisation: 'Streamline Health Tech Ltd.',
     location: 'Kampala, Uganda',
     industry: 'Digital Health / Health Technology',
     overview:

@@ -7,12 +7,12 @@ interface ProjectVisualProps {
   title: string
 }
 
-interface EmrSlide {
+interface VisualSlide {
   src: string
   caption: string
 }
 
-const EMR_SLIDES: EmrSlide[] = [
+const EMR_SLIDES: VisualSlide[] = [
   { src: '/emr-emergency-queue.png', caption: 'Emergency queue' },
   { src: '/emr-emergency-triage.png', caption: 'Emergency triage' },
   { src: '/emr-emergency-observation.png', caption: 'Emergency observation' },
@@ -22,17 +22,25 @@ const EMR_SLIDES: EmrSlide[] = [
   { src: '/emr-immunisation-intake.png', caption: 'Infant intake' },
 ]
 
+const MENTAL_HEALTH_SLIDES: VisualSlide[] = [
+  { src: '/mental-health-profile.png', caption: 'Patient profile and diagnoses' },
+  { src: '/mental-health-screenings.png', caption: 'Screenings and assessments' },
+]
+
 /** Conceptual diagram for a project. These are illustrations, not product screenshots. */
 export function ProjectVisual({ id, title }: ProjectVisualProps) {
   if (id === 'emr') {
-    return <EmrCarousel title={title} />
+    return <ImageCarousel title={title} slides={EMR_SLIDES} />
+  }
+
+  if (id === 'mental-health') {
+    return <ImageCarousel title={title} slides={MENTAL_HEALTH_SLIDES} />
   }
 
   return (
     <figure className={styles.figure}>
       <div className={styles.canvas} aria-hidden="true">
         {id === 'analytics' && <AnalyticsVisual />}
-        {id === 'mental-health' && <MentalHealthVisual />}
         {id === 'mindbridge' && <MindBridgeVisual />}
         {id === 'nft' && <NftVisual />}
       </div>
@@ -41,12 +49,12 @@ export function ProjectVisual({ id, title }: ProjectVisualProps) {
   )
 }
 
-/** Cycles fictional emergency and immunisation illustrations for the EMR project. */
-function EmrCarousel({ title }: { title: string }) {
+/** Cycles fictional project illustrations, wrapping at both ends. */
+function ImageCarousel({ title, slides }: { title: string; slides: VisualSlide[] }) {
   const [index, setIndex] = useState(0)
   const touchStartX = useRef<number | null>(null)
-  const slide = EMR_SLIDES[index]
-  const total = EMR_SLIDES.length
+  const slide = slides[index]
+  const total = slides.length
 
   /** Moves the visual carousel to a slide index, wrapping at both ends. */
   const goTo = (next: number) => {
@@ -119,19 +127,6 @@ function AnalyticsVisual() {
       src="/healthcare-analytics-mockup.png"
       alt=""
     />
-  )
-}
-
-function MentalHealthVisual() {
-  return (
-    <svg viewBox="0 0 320 180" className={styles.svg}>
-      <rect x="28" y="30" width="264" height="120" rx="4" fill="var(--surface)" stroke="#c9b8a8" />
-      <circle cx="92" cy="90" r="34" fill="none" stroke="#a65d45" strokeWidth="10" />
-      <circle cx="92" cy="90" r="34" fill="none" stroke="#c9b8a8" strokeWidth="10" strokeDasharray="70 144" />
-      <rect x="150" y="58" width="112" height="10" rx="2" fill="#a65d45" />
-      <rect x="150" y="80" width="92" height="10" rx="2" fill="#c9b8a8" />
-      <rect x="150" y="102" width="104" height="10" rx="2" fill="var(--band-ash)" />
-    </svg>
   )
 }
 

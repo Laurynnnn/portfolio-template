@@ -10,7 +10,7 @@ export interface SocialLink {
 
 export const profile = {
   name: 'Kantono Lauryn Laeticia',
-  title: 'Software Engineer | Health Data & Product Development',
+  title: 'Software Engineer | Health Data, Business Intelligence & Product Development',
   headline: 'Building digital products. Making sense of data. Creating meaningful impact.',
   positioning:
     'Software Engineer working at the intersection of health data science, analytics and product development.',
@@ -26,7 +26,7 @@ export const profile = {
   location: 'Uganda',
 
   seo: {
-    title: 'Kantono Lauryn Laeticia | Software Engineer, Health Data & Product Development',
+    title: 'Kantono Lauryn Laeticia | Software Engineer, Health Data, Business Intelligence & Product Development',
     description:
       'Explore the professional portfolio of Kantono Lauryn Laeticia, a Software Engineer with experience in software development, health data analytics, business intelligence and digital product development.',
     url: 'https://lauryns-portfolio.vercel.app/',
