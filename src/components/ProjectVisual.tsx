@@ -24,20 +24,11 @@ export function ProjectVisual({ id, title }: ProjectVisualProps) {
 
 function AnalyticsVisual() {
   return (
-    <svg viewBox="0 0 320 180" className={styles.svg}>
-      <rect x="18" y="22" width="284" height="136" rx="4" fill="var(--surface)" stroke="#c9b8a8" />
-      <rect x="36" y="108" width="28" height="32" fill="#a65d45" />
-      <rect x="76" y="86" width="28" height="54" fill="#c9b8a8" />
-      <rect x="116" y="68" width="28" height="72" fill="#a65d45" />
-      <rect x="156" y="94" width="28" height="46" fill="#c9b8a8" />
-      <rect x="196" y="54" width="28" height="86" fill="#a65d45" />
-      <polyline
-        points="42,78 90,62 130,70 170,48 214,40 268,52"
-        fill="none"
-        stroke="var(--text)"
-        strokeWidth="2"
-      />
-    </svg>
+    <img
+      className={styles.image}
+      src="/healthcare-analytics-mockup.png"
+      alt=""
+    />
   )
 }
 

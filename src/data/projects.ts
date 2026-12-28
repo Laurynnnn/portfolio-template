@@ -20,16 +20,16 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'healthcare-analytics',
-    title: 'Healthcare Analytics and Business Intelligence',
-    category: 'Data Analytics / Business Intelligence',
+    title: 'Healthcare Reporting & Analytics',
+    category: 'Health Data / Analytics',
     description:
-      'Contributions to the development of reporting, analytics and business intelligence functionality within a digital health ecosystem.',
+      'Developed healthcare reporting, data processing, dashboard and analytics functionality that sits within the EMR system.',
     contributions: [
-      'Working on healthcare data processing and reporting functionality.',
-      'Developing and improving data visualisations.',
-      'Supporting analytics and reporting modules.',
+      'Developing healthcare data processing and reporting functionality.',
+      'Developing data visualisations for reporting.',
+      'Building dashboard and analytics views within the EMR system.',
       'Working with structured healthcare data.',
-      'Contributing to functionality that supports reporting and interpretation of information.',
+      'Supporting interpretation of reported healthcare information.',
     ],
     technologies: ['Laravel', 'PHP', 'MySQL', 'Power BI', 'Chart.js', 'QuickChart'],
     demonstrates: [
@@ -42,9 +42,9 @@ export const projects: Project[] = [
     visual: 'analytics',
     kind: 'professional',
     availability:
-      'Professional contribution. Further implementation details are not publicly available.',
+      'Further implementation details are not publicly available.',
     context:
-      'This work forms part of Streamline Health Tech’s broader digital health products. It is presented here as a team contribution, not as a standalone public product.',
+      'This dashboard sits within the EMR system.',
   },
   {
     id: 'digital-health-emr',

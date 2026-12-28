@@ -11,12 +11,20 @@
   flex: 1;
   background: var(--surface-soft);
   border-bottom: 1px solid var(--border);
+  overflow: hidden;
 }
 
-.svg {
+.svg,
+.image {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.image {
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 
 .caption {
